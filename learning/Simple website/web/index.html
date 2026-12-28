@@ -1,0 +1,158 @@
+{{header}}
+{{hero}}
+{{feature}}
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Get in Touch</span>
+                    <h2>We'd love to hear from you</h2>
+                    <p>Have questions or want to collaborate? Send us a message and our team will get back to you promptly.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <div>
+                            <h3>Contact Information</h3>
+                            <p style="margin-top: 0.5rem;">Fill out the form or reach out directly through our contact details below.</p>
+                            
+                            <ul class="contact-info-list">
+                                <li class="contact-item">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>hello@aether-tech.com</span>
+                                </li>
+                                <li class="contact-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span>+1 (555) 019-2834</span>
+                                </li>
+                                <li class="contact-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>100 Innovation Way, San Francisco, CA</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Send Message <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        <div id="formResponse" class="message-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-cube"></i> Aether
+                    </a>
+                    <p>Empowering teams to build, ship, and scale high-impact web applications effortlessly.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Overview</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Solutions</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Guides</a></li>
+                        <li><a href="#">API Status</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aether Technologies Inc. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const icon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Contact form submission handling
+        const contactForm = document.getElementById('contactForm');
+        const formResponse = document.getElementById('formResponse');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Display confirmation message inside UI without page reload or alerts
+            formResponse.textContent = "Thank you! Your message has been received. We'll be in touch soon.";
+            formResponse.className = "message-box success";
+            
+            contactForm.reset();
+
+            setTimeout(() => {
+                formResponse.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
